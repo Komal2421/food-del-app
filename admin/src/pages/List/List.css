@@ -5,9 +5,33 @@
   overflow: hidden;
 }
 
+.list-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.list-search {
+  flex: 1;
+  max-width: 320px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px 13px;
+  font-size: 14px;
+}
+
+.list-controls select {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px 13px;
+  font-size: 14px;
+  background: #fff;
+  cursor: pointer;
+}
+
 .list-row {
   display: grid;
-  grid-template-columns: 70px 2fr 1fr 1fr 70px;
+  grid-template-columns: 70px 2fr 1fr 1fr 60px 60px;
   align-items: center;
   gap: 16px;
   padding: 12px 20px;
@@ -31,9 +55,9 @@
   border-radius: 6px;
 }
 
+.list-edit,
 .list-remove {
   cursor: pointer;
-  color: #d93025;
   font-weight: 600;
   text-align: center;
   width: 28px;
@@ -41,6 +65,18 @@
   line-height: 28px;
   border-radius: 50%;
   transition: background 0.15s;
+}
+
+.list-edit {
+  color: #4a90e2;
+}
+
+.list-edit:hover {
+  background: #e8f1fc;
+}
+
+.list-remove {
+  color: #d93025;
 }
 
 .list-remove:hover {
@@ -59,15 +95,22 @@
 
 @media (max-width: 600px) {
   .list-row {
-    grid-template-columns: 50px 1.5fr 1fr 60px 40px;
+    grid-template-columns: 44px 1.5fr 40px 40px;
     gap: 8px;
     padding: 10px 12px;
     font-size: 13px;
   }
-  .list-head b:nth-child(3) {
+  /* hide Category (3rd) and Price (4th) on narrow screens */
+  .list-head b:nth-child(3),
+  .list-head b:nth-child(4),
+  .list-row p:nth-child(3),
+  .list-row p:nth-child(4) {
     display: none;
   }
-  .list-row p:nth-child(3) {
-    display: none;
+  .list-controls {
+    flex-direction: column;
+  }
+  .list-search {
+    max-width: none;
   }
 }
