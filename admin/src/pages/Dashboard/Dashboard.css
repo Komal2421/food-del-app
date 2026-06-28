@@ -1,0 +1,206 @@
+.dash-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.dash-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 22px 24px;
+}
+
+.dash-card-icon {
+  font-size: 30px;
+}
+
+.dash-card-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: #222;
+}
+
+.dash-card-label {
+  font-size: 13px;
+  color: #888;
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.dash-panel {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 22px 24px;
+}
+
+.dash-panel h2 {
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+/* best sellers */
+.dash-bestsellers {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dash-bestsellers li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dash-rank {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fff0ec;
+  color: tomato;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dash-bar-wrap {
+  flex: 1;
+}
+
+.dash-bar-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.dash-bar-name {
+  font-weight: 500;
+  color: #333;
+}
+
+.dash-bar-qty {
+  color: #888;
+}
+
+.dash-bar-track {
+  height: 8px;
+  background: #f0f0f0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.dash-bar-fill {
+  height: 100%;
+  background: tomato;
+  border-radius: 6px;
+  transition: width 0.3s;
+}
+
+/* status breakdown */
+.dash-status {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dash-status li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.dash-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #bbb;
+}
+
+.dash-dot-food-processing {
+  background: #f5a623;
+}
+.dash-dot-out-for-delivery {
+  background: #4a90e2;
+}
+.dash-dot-delivered {
+  background: #2ecc71;
+}
+
+.dash-status-name {
+  flex: 1;
+  color: #555;
+}
+
+.dash-status-count {
+  font-weight: 600;
+  color: #333;
+}
+
+/* recent orders */
+.dash-recent {
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-recent-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+  color: #555;
+}
+
+.dash-recent-row:last-child {
+  border-bottom: none;
+}
+
+.dash-recent-amount {
+  font-weight: 600;
+  color: #333;
+}
+
+.dash-recent-status {
+  color: tomato;
+}
+
+.dash-empty {
+  color: #888;
+}
+
+.dash-error {
+  color: #d93025;
+}
+
+@media (max-width: 800px) {
+  .dash-cards {
+    grid-template-columns: 1fr;
+  }
+  .dash-grid {
+    grid-template-columns: 1fr;
+  }
+  .dash-recent-row {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+  .dash-recent-row span:nth-child(2) {
+    display: none;
+  }
+}

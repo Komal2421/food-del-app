@@ -1,0 +1,152 @@
+ .navbar {
+  padding: 30px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar .logo {
+  width: 150px;
+}
+
+
+.navbar-menu {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+  color: #49557e;
+  font-size: 18px;
+}
+
+.navbar-menu a,
+.navbar-menu span {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.navbar-menu .active {
+  padding-bottom: 2px;
+  border-bottom: 2px solid #49557e;
+}
+
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+
+.navbar-right > img {
+  width: 22px;
+  cursor: pointer;
+}
+
+
+.navbar-search-icon {
+  position: relative;
+  cursor: pointer;
+}
+
+
+.navbar-search-icon img {
+  width: 24px;
+  background: none;
+  padding: 0;
+}
+
+
+.navbar-search-icon .dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  background-color: tomato;
+  border-radius: 50%;
+}
+
+
+.navbar button {
+  background: transparent;
+  font-size: 16px;
+  color: #49557e;
+  border: 1px solid tomato;
+  padding: 10px 30px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.navbar button:hover {
+  background-color: #fff4f2;
+}
+
+
+@media (max-width: 1050px) {
+  .navbar .logo {
+    width: 140px;
+  }
+  .navbar-menu {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar .logo {
+    width: 120px;
+  }
+  .navbar-menu {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 750px) {
+  .navbar-menu {
+    display: none;
+  }
+}
+
+.navbar-profile {
+  position: relative;
+}
+.navbar-profile > img {
+  width: 40px;
+  cursor: pointer;
+}
+.navbar-profile-dropdown {
+  position: absolute;
+  display: none;
+  right: 0;
+  z-index: 10;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #fff2ef;
+  padding: 12px 25px;
+  border-radius: 6px;
+  border: 1px solid tomato;
+  outline: 2px solid white;
+  list-style: none;
+  min-width: 140px;
+}
+.navbar-profile:hover .navbar-profile-dropdown {
+  display: flex;
+}
+.navbar-profile-dropdown li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.navbar-profile-dropdown li:hover {
+  color: tomato;
+}
+.navbar-profile-dropdown img {
+  width: 20px;
+}
+.navbar-profile-dropdown hr {
+  margin: 0;
+  border: none;
+  border-top: 1px solid #e0e0e0;
+}

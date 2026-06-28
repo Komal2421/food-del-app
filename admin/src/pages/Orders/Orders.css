@@ -1,0 +1,91 @@
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.orders-card {
+  display: grid;
+  grid-template-columns: 40px 2.5fr 1fr 180px;
+  align-items: start;
+  gap: 20px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 18px 20px;
+  font-size: 14px;
+}
+
+.orders-icon {
+  font-size: 26px;
+}
+
+.orders-items {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.orders-info p {
+  color: #555;
+  line-height: 1.5;
+}
+
+.orders-name {
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.orders-meta {
+  text-align: right;
+  color: #555;
+}
+
+.orders-amount {
+  font-weight: 600;
+  color: #333;
+  margin-top: 6px;
+}
+
+.orders-status {
+  border: 1px solid tomato;
+  border-radius: 6px;
+  padding: 10px;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.orders-empty {
+  color: #888;
+  padding: 16px 0;
+}
+
+.orders-error {
+  color: #d93025;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 700px) {
+  .orders-card {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .orders-meta {
+    text-align: left;
+  }
+}
+
+.orders-controls {
+  margin-bottom: 18px;
+}
+
+.orders-controls select {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px 13px;
+  font-size: 14px;
+  background: #fff;
+  cursor: pointer;
+}
