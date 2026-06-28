@@ -1,0 +1,22 @@
+.app-content {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - 70px);
+}
+
+.app-main {
+  flex: 1;
+  padding: 40px 5vw;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .app-main {
+    padding: 24px 16px;
+  }
+}

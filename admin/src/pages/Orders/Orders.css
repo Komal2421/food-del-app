@@ -1,0 +1,18 @@
+.orders-placeholder {
+  background: #fff;
+  border: 1px dashed #d0d0d0;
+  border-radius: 10px;
+  padding: 40px;
+  text-align: center;
+  color: #555;
+}
+
+.orders-placeholder p {
+  font-size: 16px;
+}
+
+.orders-hint {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #999;
+}

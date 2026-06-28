@@ -1,0 +1,99 @@
+.page-title {
+  font-size: 22px;
+  margin-bottom: 24px;
+}
+
+.add-form {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.add-field p,
+.add-image p {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #555;
+}
+
+.add-image-dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 140px;
+  border: 2px dashed #ccc;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #999;
+  font-size: 14px;
+  overflow: hidden;
+  background: #fff;
+  transition: border-color 0.15s;
+}
+
+.add-image-dropzone:hover {
+  border-color: tomato;
+}
+
+.add-image-dropzone img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.add-field input,
+.add-field select,
+.add-field textarea {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 11px 13px;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.add-row {
+  display: flex;
+  gap: 20px;
+}
+
+.add-row .add-field {
+  flex: 1;
+}
+
+.add-form > button {
+  align-self: flex-start;
+  background: tomato;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 40px;
+  font-size: 15px;
+  transition: opacity 0.15s;
+}
+
+.add-form > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.add-status {
+  font-size: 14px;
+}
+
+.add-status-success {
+  color: #1a7f37;
+}
+
+.add-status-error {
+  color: #d93025;
+}
+
+@media (max-width: 600px) {
+  .add-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

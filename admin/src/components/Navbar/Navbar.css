@@ -1,0 +1,39 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 5vw;
+  background-color: #fff;
+}
+
+.navbar-logo {
+  font-size: 20px;
+  font-weight: 600;
+  color: tomato;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar-user {
+  color: #555;
+  font-size: 14px;
+}
+
+.navbar-logout {
+  border: 1px solid tomato;
+  background: #fff;
+  color: tomato;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.navbar-logout:hover {
+  background: tomato;
+  color: #fff;
+}
