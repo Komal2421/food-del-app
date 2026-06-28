@@ -4,10 +4,13 @@ import './FoodItem.css'
 import { StoreContext } from '../../context/StoreContext';
 
 const FoodItem = ({ id, name, price, description, image }) => {
-  const { cartItems, addToCart, removeFromCart } =
+  const { cartItems, addToCart, removeFromCart, requireAuth } =
     useContext(StoreContext);
 
   const itemCount = cartItems[id] || 0;
+
+  // adding to the cart requires being signed in
+  const handleAdd = () => requireAuth(() => addToCart(id));
 
   return (
     <div className="food-item">
@@ -19,7 +22,7 @@ const FoodItem = ({ id, name, price, description, image }) => {
             className='add'
             src={assets.add_icon_white}
             alt=''
-            onClick={() => addToCart(id)}
+            onClick={handleAdd}
           />
         ) : (
           <div className='food-item-counter'>

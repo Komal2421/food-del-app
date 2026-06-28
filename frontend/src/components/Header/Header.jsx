@@ -1,11 +1,16 @@
 import './Header.css'
+
 const Header = () => {
+  const viewMenu = () => {
+    document.getElementById('explore-menu')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
     <div className='header'>
       <div className="header-contents">
-        <h2> Order your favourite food here</h2>
-        <p>Choose from a diverse menu featuring a delectable array of dishes crafted with the finest ingredients and culinary experties.Our mission is to satisfy your cravingd and elevate your dining expeerience,one delicious meal at a time</p>
-        <button>View Menu</button>
+        <h2>Order your favourite food here</h2>
+        <p>Choose from a diverse menu featuring a delectable array of dishes crafted with the finest ingredients and culinary expertise. Our mission is to satisfy your cravings and elevate your dining experience, one delicious meal at a time.</p>
+        <button onClick={viewMenu}>View Menu</button>
       </div>
     </div>
   )

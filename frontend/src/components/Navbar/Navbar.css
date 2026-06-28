@@ -18,9 +18,11 @@
   font-size: 18px;
 }
 
-.navbar-menu a {
+.navbar-menu a,
+.navbar-menu span {
   text-decoration: none;
   color: inherit;
+  cursor: pointer;
 }
 
 .navbar-menu .active {

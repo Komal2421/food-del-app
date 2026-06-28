@@ -3,8 +3,8 @@ import './LoginPopup.css'
 import { assets } from '../../assets/assets'
 import { StoreContext } from '../../context/StoreContext'
 
-const LoginPopup = ({ setShowLogin }) => {
-  const { url, login } = useContext(StoreContext)
+const LoginPopup = () => {
+  const { url, login, setShowLogin } = useContext(StoreContext)
   const [currState, setCurrState] = useState("Login")
   const [data, setData] = useState({ name: "", email: "", password: "" })
   const [error, setError] = useState("")
@@ -102,7 +102,8 @@ const LoginPopup = ({ setShowLogin }) => {
         <label className="login-popup-condition">
           <input type="checkbox" required />
           <span>
-            By continuing, I agree to the terms of use & privacy policy.
+            By continuing, I agree to the terms of use &amp; privacy policy.
+            <span className="login-popup-required" title="Required">*</span>
           </span>
         </label>
 

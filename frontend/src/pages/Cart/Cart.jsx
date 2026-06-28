@@ -1,12 +1,20 @@
-import React, { useContext } from 'react'
+import React, { useContext, useEffect } from 'react'
 import './Cart.css'
 import { StoreContext } from '../../context/StoreContext'
 import { useNavigate } from 'react-router-dom'
 
 const Cart = () => {
-  const { cartItems, food_list, removeFromCart, getTotalCartAmount } =
+  const { cartItems, food_list, removeFromCart, getTotalCartAmount, user, setShowLogin } =
     useContext(StoreContext)
   const navigate = useNavigate();
+
+  // the cart is for signed-in users only
+  useEffect(() => {
+    if (!user) {
+      navigate('/')
+      setShowLogin(true)
+    }
+  }, [user, navigate, setShowLogin])
 
   const totalAmount = getTotalCartAmount();
   const deliveryFee = totalAmount === 0 ? 0 : 2;
