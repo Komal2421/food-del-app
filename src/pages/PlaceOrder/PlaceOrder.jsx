@@ -1,11 +1,19 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import './PlaceOrder.css'
 import { StoreContext } from '../../context/StoreContext'
 
 const PlaceOrder = () => {
-  const {getTotalCartAmount}=useContext(StoreContext);
+  const { getTotalCartAmount } = useContext(StoreContext);
+  const totalAmount = getTotalCartAmount();
+  const deliveryFee = totalAmount === 0 ? 0 : 2;
+
+  const onSubmit = (event) => {
+    event.preventDefault()
+    // No payment backend yet — prevent the native page reload on submit.
+  }
+
   return (
-    <form className='place-order'>
+    <form className='place-order' onSubmit={onSubmit}>
       <div className="place-order-left">
         <p className='title'>Delivery Information</p>
         <div className="multi-fields">
@@ -27,17 +35,17 @@ const PlaceOrder = () => {
           <div>
              <div className="cart-total-details">
               <p>Subtotal</p>
-              <p>${getTotalCartAmount()}</p>
+              <p>${totalAmount}</p>
             </div>
             <hr />
             <div className="cart-total-details">
               <p>Delivery Fee</p>
-              <p>${getTotalCartAmount()===0?0:2}</p>
+              <p>${deliveryFee}</p>
             </div>
             <hr />
             <div className="cart-total-details">
               <b>Total</b>
-              <b>${getTotalCartAmount()===0?0:getTotalCartAmount() + 2}</b>
+              <b>${totalAmount + deliveryFee}</b>
             </div>
           </div>
 

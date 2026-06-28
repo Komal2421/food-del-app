@@ -1,4 +1,3 @@
- import React from 'react'
 import './ExploreMenu.css'
 import { menu_list } from '../../assets/assets'
 
@@ -13,10 +12,10 @@ const ExploreMenu = ({ category, setCategory }) => {
       </p>
 
       <div className="explore-menu-list">
-        {menu_list.map((item, index) => {
+        {menu_list.map((item) => {
           return (
             <div
-              key={index}
+              key={item.menu_name}
               className="explore-menu-list-item"
               onClick={() =>
                 setCategory(prev =>

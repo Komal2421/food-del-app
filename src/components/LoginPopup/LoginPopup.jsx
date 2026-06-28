@@ -1,13 +1,19 @@
- import React, { useState } from 'react'
+import { useState } from 'react'
 import './LoginPopup.css'
 import { assets } from '../../assets/assets'
 
 const LoginPopup = ({ setShowLogin }) => {
   const [currState, setCurrState] = useState("Login")
 
+  const onSubmit = (event) => {
+    event.preventDefault()
+    // No backend yet — close the popup to simulate a successful auth.
+    setShowLogin(false)
+  }
+
   return (
     <div className="login-popup">
-      <form className="login-popup-container">
+      <form className="login-popup-container" onSubmit={onSubmit}>
 
      
         <div className="login-popup-title">

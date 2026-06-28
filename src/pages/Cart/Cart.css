@@ -105,3 +105,14 @@
     justify-content:start;
   }
 }
+
+.cart-empty {
+  padding: 24px 0;
+  color: #888;
+  font-size: 16px;
+}
+
+.cart-bottom button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

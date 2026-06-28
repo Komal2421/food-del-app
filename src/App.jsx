@@ -1,4 +1,4 @@
- import React, { useState } from 'react'
+import { useState } from 'react'
 import Navbar from './components/Navbar/Navbar'
 import { Routes, Route } from 'react-router-dom'
 import PlaceOrder from './pages/PlaceOrder/PlaceOrder'
