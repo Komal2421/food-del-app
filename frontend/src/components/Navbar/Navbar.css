@@ -105,3 +105,46 @@
     display: none;
   }
 }
+
+.navbar-profile {
+  position: relative;
+}
+.navbar-profile > img {
+  width: 40px;
+  cursor: pointer;
+}
+.navbar-profile-dropdown {
+  position: absolute;
+  display: none;
+  right: 0;
+  z-index: 10;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #fff2ef;
+  padding: 12px 25px;
+  border-radius: 6px;
+  border: 1px solid tomato;
+  outline: 2px solid white;
+  list-style: none;
+  min-width: 140px;
+}
+.navbar-profile:hover .navbar-profile-dropdown {
+  display: flex;
+}
+.navbar-profile-dropdown li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.navbar-profile-dropdown li:hover {
+  color: tomato;
+}
+.navbar-profile-dropdown img {
+  width: 20px;
+}
+.navbar-profile-dropdown hr {
+  margin: 0;
+  border: none;
+  border-top: 1px solid #e0e0e0;
+}

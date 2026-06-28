@@ -1,67 +1,46 @@
-# 🍅 Food Del — Food Delivery App (Frontend)
+# 🍅 Food Del — Full-Stack Food Delivery App
 
-A responsive food-delivery storefront UI built with **React 19** and **Vite**. Browse a
-menu by category, add dishes to a cart, and walk through a checkout flow. This is a
-**frontend-only** project — the menu data is local and there is no backend, payment, or
-real authentication (the login and payment screens are UI mockups).
+A food-delivery platform built as a monorepo: a customer storefront, a REST API, and
+an admin panel.
 
-## Features
-
-- Browse dishes and filter them by category (Explore Menu)
-- Add / remove items with a live cart counter in the navbar
-- Cart page with subtotal, delivery fee, and total
-- Cart persists across page refreshes (saved to `localStorage`)
-- Empty-cart state with checkout disabled until items are added
-- Delivery-information / place-order form
-- Login / Sign-up popup (UI only)
+```
+food-del-app/
+├── frontend/   # Customer storefront (React 19 + Vite)
+├── backend/    # REST API (Node + Express + MongoDB)
+└── admin/      # Admin panel (React + Vite) — added in a later phase
+```
 
 ## Tech Stack
 
-| Concern   | Choice                          |
-| --------- | ------------------------------- |
-| Framework | React 19                        |
-| Build     | Vite 7                          |
-| Routing   | react-router-dom 7              |
-| State     | React Context API               |
-| Styling   | Plain CSS (per-component files) |
+| Layer    | Tech                                         |
+| -------- | -------------------------------------------- |
+| Frontend | React 19, Vite, react-router-dom, Context API |
+| Backend  | Node, Express, MongoDB (Mongoose), JWT, Multer |
+| Admin    | React, Vite (plain CSS)                       |
+
+## Prerequisites
+
+- Node.js 18+
+- MongoDB running locally on `mongodb://localhost:27017`
 
 ## Getting Started
 
-Requires Node.js 18+.
-
 ```bash
-# install dependencies
+# 1. Backend API  (http://localhost:4000)
+cd backend
 npm install
+npm run server
 
-# start the dev server (http://localhost:5173)
+# 2. Frontend storefront  (http://localhost:5173)
+cd frontend
+npm install
 npm run dev
-
-# create a production build
-npm run build
-
-# preview the production build locally
-npm run preview
-
-# lint
-npm run lint
 ```
 
-## Project Structure
+See `frontend/README.md` and `backend/README.md` for details.
 
-```
-src/
-├── main.jsx                    # App entry — BrowserRouter + StoreContextProvider
-├── App.jsx                     # Routes: / (Home), /cart, /order
-├── context/
-│   ├── StoreContext.js         # React context object
-│   └── StoreContextProvider.jsx# Cart state + actions, localStorage persistence
-├── components/                 # Navbar, Header, ExploreMenu, FoodDisplay, FoodItem,
-│                               #   LoginPopup, AppDownload, Footer
-├── pages/                      # Home, Cart, PlaceOrder
-└── assets/                     # Images + assets.js (food_list / menu_list data)
-```
+## Status
 
-## Notes
-
-- The menu (`food_list`) and categories (`menu_list`) live in `src/assets/assets.js`.
-- Authentication and payment are not implemented — those forms only simulate success.
+- ✅ Frontend storefront (browse, cart, checkout UI)
+- 🚧 Backend API (auth, dynamic menu, orders)
+- ⬜ Admin panel
