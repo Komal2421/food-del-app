@@ -32,6 +32,36 @@ export const addFood = async (req, res) => {
   }
 };
 
+// POST /api/food/update  (admin) — body fields + optional new `image`
+export const updateFood = async (req, res) => {
+  try {
+    const { id, name, description, price, category } = req.body;
+    const food = await foodModel.findById(id);
+    if (!food) {
+      return res.json({ success: false, message: "Food not found" });
+    }
+
+    const update = {
+      name: name ?? food.name,
+      description: description ?? food.description,
+      price: price !== undefined ? Number(price) : food.price,
+      category: category ?? food.category,
+    };
+
+    if (req.file) {
+      // swap in the new image and clean up the old one
+      fs.unlink(`uploads/${food.image}`, () => {});
+      update.image = req.file.filename;
+    }
+
+    const updated = await foodModel.findByIdAndUpdate(id, update, { new: true });
+    res.json({ success: true, message: "Food updated", data: updated });
+  } catch (error) {
+    console.error(error);
+    res.json({ success: false, message: "Error updating food" });
+  }
+};
+
 // POST /api/food/remove  (admin) — body: { id }
 export const removeFood = async (req, res) => {
   try {
